@@ -51,3 +51,4 @@ azeroth-ambience    https://www.youtube.com/watch?v=fv1QUKI2u-I
 kiwi-playlist       https://www.youtube.com/playlist?list=PLOgnRqYa8KUQ
 dungeon-synth       https://www.youtube.com/playlist?list=PLBO5-qzEUBcA
 dark-ambient        https://www.youtube.com/playlist?list=PLKicHbH3wuWw
+cyberpunk-ambient   https://www.youtube.com/playlist?list=PLTME5FwWjzjY
