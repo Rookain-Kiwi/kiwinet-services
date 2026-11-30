@@ -12,7 +12,7 @@ services:
     security_opt:
       - no-new-privileges:true
     ports:
-      - "${NEKO_LAN_IP}:8080:8080"
+      - "${NEKO_LAN_IP}:8090:8080"
       - "${NEKO_LAN_IP}:52000-52009:52000-52009/udp"
     environment:
       NEKO_DESKTOP_SCREEN: "1920x1080@30"
