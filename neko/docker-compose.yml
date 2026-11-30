@@ -1,0 +1,28 @@
+# neko/docker-compose.yml : TEST LAN UNIQUEMENT
+# Navigateur distant Neko (Firefox), accessible depuis le réseau local seulement.
+# Aucun volume de profil : chaque redémarrage repart à neuf (pas de session conservée).
+services:
+  neko:
+    image: ghcr.io/m1k1o/neko/firefox:3
+    container_name: neko
+    restart: "no"
+    shm_size: "2gb"
+    mem_limit: 3g
+    cpus: 2
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${NEKO_LAN_IP}:8080:8080"
+      - "${NEKO_LAN_IP}:52000-52009:52000-52009/udp"
+    environment:
+      NEKO_DESKTOP_SCREEN: "1920x1080@30"
+      NEKO_MEMBER_MULTIUSER_USER_PASSWORD: ${NEKO_USER_PASSWORD}
+      NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: ${NEKO_ADMIN_PASSWORD}
+      NEKO_WEBRTC_EPR: 52000-52009
+      NEKO_WEBRTC_ICELITE: 1
+      NEKO_WEBRTC_NAT1TO1: ${NEKO_LAN_IP}
+    networks: [neko]
+
+networks:
+  neko:
+    name: neko
